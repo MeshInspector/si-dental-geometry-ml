@@ -1,0 +1,19 @@
+Cryptography notice
+
+SmileInspector includes cryptographic functions. The country in which you
+reside may restrict the import, possession, use or re-export of encryption
+software. Check the laws of your country before you use it.
+
+AMV Consulting LLC confirms that the software uses only standard
+cryptography, with no proprietary or unpublished algorithms or protocols,
+and keeps a short written record of that review.
+
+Publicly available encryption source code (ECCN 5D002) is not subject to
+the U.S. Export Administration Regulations (EAR, section 742.15(b)).
+
+Cryptography in this repository:
+- TLS (HTTPS) through MR::WebRequest of MeshLib (libcurl) and the Python
+  runtime.
+- Requests to AWS services, signed by the AWS SDK (boto3) with AWS Signature
+  Version 4 (HMAC-SHA256).
+- ZIP archives opened with libzip (archives without a password).
