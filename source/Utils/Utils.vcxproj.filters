@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="exports.h" />
+    <ClInclude Include="Logs.h" />
+    <ClInclude Include="LzmaCodec.h" />
+    <ClInclude Include="Timings.h" />
+    <ClInclude Include="DebugUtils.h" />
+    <ClInclude Include="FileIO.h" />
+    <ClInclude Include="JsonUtils.h" />
+    <ClInclude Include="LoadDll.h" />
+    <ClInclude Include="PathUtils.h" />
+    <ClInclude Include="BusyBlock.h" />
+    <ClInclude Include="SystemUtils.h" />
+    <ClInclude Include="WebLogger.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Logs.cpp" />
+    <ClCompile Include="LzmaCodec.cpp" />
+    <ClCompile Include="DebugUtils.cpp" />
+    <ClCompile Include="FileIO.cpp" />
+    <ClCompile Include="JsonUtils.cpp" />
+    <ClCompile Include="LoadDll.cpp" />
+    <ClCompile Include="PathUtils.cpp" />
+    <ClCompile Include="BusyBlock.cpp" />
+    <ClCompile Include="SystemUtils.cpp" />
+    <ClCompile Include="WebLogger.cpp" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Applies to every project of the solution, ours and the submodule's alike: MSBuild imports the
+       nearest Directory.Build.props above a project, and there is none inside source\ or thirdparty\. -->
+
+  <!-- vcpkg deploys the dependency DLLs next to the target ("app local deps", see AppLocalFromInstalled
+       in vcpkg.targets) and records what it copied in $(TLogLocation)$(ProjectName).write.1u.tlog. It has
+       two implementations of that step, and they disagree on the encoding of that tracking log:
+
+         applocal.ps1     writes UTF-16 WITH a byte order mark (`Add-Content -Encoding Unicode`)
+         vcpkg z-applocal writes UTF-16 WITHOUT one
+
+       MSBuild and the Visual Studio up-to-date check read tracking logs as UTF-8 when a BOM is absent, so
+       with the built-in implementation every path in the log decodes into garbage, the check counts those
+       as missing build outputs, and the project is never reported up to date: pressing Build a second time
+       walks all 28 projects again (~4 s) and re-runs the deployment, while only MRPch - a static library,
+       which has no link step and therefore no deployment - stays up to date. In a diagnostic build log the
+       reason reads `Project is not up-to-date: build output 'c`, truncated at the first NUL of a garbled
+       path. vcpkg made the built-in implementation the default in vcpkg.props on 2026-06-15 (b8ab03c3c5,
+       PR #52315); before that the script ran and the check was happy, so ask for the script back.
+
+       Drop this once z-applocal writes the log with a BOM. Should this switch disappear upstream (its "X"
+       means experimental), the other way out is a target after AppLocalFromInstalled that re-saves that
+       one log with a BOM. -->
+  <PropertyGroup>
+    <VcpkgXUseBuiltInApplocalDeps>false</VcpkgXUseBuiltInApplocalDeps>
+  </PropertyGroup>
+</Project>

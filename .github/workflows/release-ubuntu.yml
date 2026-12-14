@@ -1,0 +1,46 @@
+name: Release Ubuntu
+
+# Builds the portable DgmlService bundle and publishes it as an asset on a GitHub Release
+# (visible on the repo's Releases page, with a stable download URL).
+#
+# Triggered manually from the Actions tab (provide a tag).
+#
+# The build itself is reused from build-ubuntu.yml (no duplicated build logic), so the
+# release always ships exactly what CI builds. No secrets are needed: this repo and its
+# MeshLib submodule are both public.
+
+on:
+  workflow_dispatch:      # manual run only
+    inputs:
+      tag:
+        description: 'Release tag to create/update (e.g. v0.1.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/build-ubuntu.yml
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download the portable bundle
+        uses: actions/download-artifact@v8
+        with:
+          name: DgmlService-linux-x64
+
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+                 --title "$TAG" \
+                 --notes "Portable Linux x64 build of DgmlService (self-contained bundle)."
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" \
+            DgmlService-linux-x64.tar.gz --clobber

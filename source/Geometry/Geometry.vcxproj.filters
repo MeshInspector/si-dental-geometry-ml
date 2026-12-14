@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="MLSegmentation">
+      <UniqueIdentifier>{1353f295-10dc-4d7b-b542-6617ce64cc3a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dental">
+      <UniqueIdentifier>{d1000001-0000-4000-8000-000000000001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Learning">
+      <UniqueIdentifier>{d1000001-0000-4000-8000-000000000002}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Physics">
+      <UniqueIdentifier>{d1000001-0000-4000-8000-000000000003}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="exports.h" />
+    <ClInclude Include="MeshPartition.h" />
+    <ClInclude Include="OcclusalDirection.h" />
+    <ClInclude Include="Physics\CollisionSimulator.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Physics\RigidBody.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Dental\SegmentedJaw.h">
+      <Filter>Dental</Filter>
+    </ClInclude>
+    <ClInclude Include="Dental\ToothClass.h">
+      <Filter>Dental</Filter>
+    </ClInclude>
+    <ClInclude Include="Dental\ToothIdRecognition.h">
+      <Filter>Dental</Filter>
+    </ClInclude>
+    <ClInclude Include="Dental\ToothNotation.h">
+      <Filter>Dental</Filter>
+    </ClInclude>
+    <ClInclude Include="Dental\ToothNumbering.h">
+      <Filter>Dental</Filter>
+    </ClInclude>
+    <ClInclude Include="Learning\MLSegmentationLearningUtils.h">
+      <Filter>Learning</Filter>
+    </ClInclude>
+    <ClInclude Include="MLSegmentation\CylinderImageBuilder.h">
+      <Filter>MLSegmentation</Filter>
+    </ClInclude>
+    <ClInclude Include="MLSegmentation\MLAutoSegmentation.h">
+      <Filter>MLSegmentation</Filter>
+    </ClInclude>
+    <ClInclude Include="MLSegmentation\MLSegmentationMeshMath.h">
+      <Filter>MLSegmentation</Filter>
+    </ClInclude>
+    <ClInclude Include="MLSegmentation\MLSegmentationPalette.h">
+      <Filter>MLSegmentation</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="MeshPartition.cpp" />
+    <ClCompile Include="OcclusalDirection.cpp" />
+    <ClCompile Include="Physics\CollisionSimulator.cpp">
+      <Filter>Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Physics\RigidBody.cpp">
+      <Filter>Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Dental\SegmentedJaw.cpp">
+      <Filter>Dental</Filter>
+    </ClCompile>
+    <ClCompile Include="Dental\ToothClass.cpp">
+      <Filter>Dental</Filter>
+    </ClCompile>
+    <ClCompile Include="Dental\ToothIdRecognition.cpp">
+      <Filter>Dental</Filter>
+    </ClCompile>
+    <ClCompile Include="Dental\ToothNotation.cpp">
+      <Filter>Dental</Filter>
+    </ClCompile>
+    <ClCompile Include="Dental\ToothNumbering.cpp">
+      <Filter>Dental</Filter>
+    </ClCompile>
+    <ClCompile Include="Learning\MLSegmentationLearningUtils.cpp">
+      <Filter>Learning</Filter>
+    </ClCompile>
+    <ClCompile Include="MLSegmentation\CylinderImageBuilder.cpp">
+      <Filter>MLSegmentation</Filter>
+    </ClCompile>
+    <ClCompile Include="MLSegmentation\MLAutoSegmentation.cpp">
+      <Filter>MLSegmentation</Filter>
+    </ClCompile>
+    <ClCompile Include="MLSegmentation\MLSegmentationPalette.cpp">
+      <Filter>MLSegmentation</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

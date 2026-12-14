@@ -1,0 +1,12 @@
+{
+  "caseName": "ArticulationTestCase-0",
+  "scan_upper": "upper.ctm",
+  "scan_lower": "lower.ctm",
+  "output_status": "status.json",
+  "output_image": "pair.png",
+  "occlusalAiUrl": "http://localhost:9002/2015-03-31/functions/function/invocations",
+  "articulationAiUrl": "none",
+  "hook": "https://my.service/notify?case=ArticulationTestCase-0",
+  "hookToken": "my-secret-token",
+  "postprocess": true
+}

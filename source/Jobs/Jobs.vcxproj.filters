@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Case">
+      <UniqueIdentifier>{b1000001-0000-4000-8000-000000000001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Development">
+      <UniqueIdentifier>{b1000001-0000-4000-8000-000000000002}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Learning">
+      <UniqueIdentifier>{b1000001-0000-4000-8000-000000000003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Segmentation">
+      <UniqueIdentifier>{b1000001-0000-4000-8000-000000000004}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Case\BatchCases.cpp">
+      <Filter>Case</Filter>
+    </ClCompile>
+    <ClCompile Include="Case\CaseData.cpp">
+      <Filter>Case</Filter>
+    </ClCompile>
+    <ClCompile Include="Case\LoadScan.cpp">
+      <Filter>Case</Filter>
+    </ClCompile>
+    <ClCompile Include="Case\SegmentedPly.cpp">
+      <Filter>Case</Filter>
+    </ClCompile>
+    <ClCompile Include="Development\LabelRoundTrip.cpp">
+      <Filter>Development</Filter>
+    </ClCompile>
+    <ClCompile Include="Learning\CaseDatasets.cpp">
+      <Filter>Learning</Filter>
+    </ClCompile>
+    <ClCompile Include="Segmentation\CylindricalStage.cpp">
+      <Filter>Segmentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Segmentation\CylindricalUnwrap.cpp">
+      <Filter>Segmentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Segmentation\EmpiricalFilter.cpp">
+      <Filter>Segmentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Segmentation\ReferenceTeeth.cpp">
+      <Filter>Segmentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Segmentation\MergeAnswers.cpp">
+      <Filter>Segmentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Segmentation\OcclusalStage.cpp">
+      <Filter>Segmentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Segmentation\TwoStageSegmentation.cpp">
+      <Filter>Segmentation</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="exports.h" />
+    <ClInclude Include="Case\BatchCases.h">
+      <Filter>Case</Filter>
+    </ClInclude>
+    <ClInclude Include="Case\CaseData.h">
+      <Filter>Case</Filter>
+    </ClInclude>
+    <ClInclude Include="Case\LoadScan.h">
+      <Filter>Case</Filter>
+    </ClInclude>
+    <ClInclude Include="Case\SegmentedPly.h">
+      <Filter>Case</Filter>
+    </ClInclude>
+    <ClInclude Include="Development\LabelRoundTrip.h">
+      <Filter>Development</Filter>
+    </ClInclude>
+    <ClInclude Include="Learning\CaseDatasets.h">
+      <Filter>Learning</Filter>
+    </ClInclude>
+    <ClInclude Include="Segmentation\CylindricalStage.h">
+      <Filter>Segmentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Segmentation\CylindricalUnwrap.h">
+      <Filter>Segmentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Segmentation\EmpiricalFilter.h">
+      <Filter>Segmentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Segmentation\ReferenceTeeth.h">
+      <Filter>Segmentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Segmentation\MergeAnswers.h">
+      <Filter>Segmentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Segmentation\OcclusalStage.h">
+      <Filter>Segmentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Segmentation\TwoStageSegmentation.h">
+      <Filter>Segmentation</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.40219.1</_ProjectFileVersion>
+    <_PropertySheetDisplayName>Common properties</_PropertySheetDisplayName>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals">
+    <TempOutDir>$(SolutionDir)..\build\temp\Output\</TempOutDir>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)..\build\$(Configuration)_$(Platform)\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals">
+    <IntDir>$(TempOutDir)$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <VcpkgTriplet>x64-windows-meshlib</VcpkgTriplet>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals">
+    <!-- Resolved relative to THIS file (source/) rather than $(SolutionDir), so the moved service
+         libraries build both standalone here and when consumed via the si submodule from the private
+         dental-geometry-ml solution. MeshLib lives next to source/, under thirdparty/MeshLib. -->
+    <MeshLibSolutionDir>$(MSBuildThisFileDirectory)..\thirdparty\MeshLib\</MeshLibSolutionDir>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals">
+    <VcpkgCurrentInstalledDir>$(VcpkgRoot)\installed\$(VcpkgTriplet)</VcpkgCurrentInstalledDir>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals">
+      <VcpkgCurrentInstalledDir>$(VcpkgRoot)\installed\$(VcpkgTriplet)</VcpkgCurrentInstalledDir>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals" Condition="Exists('$(VcpkgCurrentInstalledDir)\include\python3.10')">
+    <PythonVersion>310</PythonVersion>
+    <PythonIncludePath>$(VcpkgCurrentInstalledDir)\include\python3.10\</PythonIncludePath>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals" Condition="Exists('$(VcpkgCurrentInstalledDir)\include\python3.11')">
+    <PythonVersion>311</PythonVersion>
+    <PythonIncludePath>$(VcpkgCurrentInstalledDir)\include\python3.11\</PythonIncludePath>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals" Condition="Exists('$(VcpkgCurrentInstalledDir)\include\python3.12')">
+    <PythonVersion>312</PythonVersion>
+    <PythonVersionMinor>12</PythonVersionMinor>
+    <PythonIncludePath>$(VcpkgCurrentInstalledDir)\include\python3.12\</PythonIncludePath>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals">
+    <PythonLibPath>$(VcpkgCurrentInstalledDir)\lib\python3.lib</PythonLibPath>
+    <PythonDllPath>$(VcpkgCurrentInstalledDir)\bin\python$(PythonVersion).dll</PythonDllPath>
+    <PythonStableDllPath>$(VcpkgCurrentInstalledDir)\bin\python3.dll</PythonStableDllPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <AdditionalOptions>/MP8 /bigobj /utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <!-- MP8 because if we don't limit count of process per project we get errors with virtual memory for PCH (C3859: Failed to create virtual memory for PCH) -->
+      <PreprocessorDefinitions>IMGUI_USER_CONFIG="imgui/MRCustomImGuiConfig.h";NOMINMAX;_CRT_SECURE_NO_DEPRECATE;ImDrawIdx=unsigned;SPDLOG_COMPILED_LIB;SPDLOG_SHARED_LIB;IMGUI_ENABLE_FREETYPE;IMGUI_DISABLE_OBSOLETE_FUNCTIONS;_SILENCE_CXX23_ALIGNED_STORAGE_DEPRECATION_WARNING;_SILENCE_CXX23_DENORM_DEPRECATION_WARNING;_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR;PYBIND11_NONLIMITEDAPI_LIB_SUFFIX_FOR_MODULE="meshlib";Py_LIMITED_API=0x030800f0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory);$(MSBuildThisFileDirectory)Assert;$(PythonIncludePath);$(MeshLibSolutionDir)thirdparty\parallel-hashmap;$(MeshLibSolutionDir)source;$(MeshLibSolutionDir)thirdparty\imgui;$(MSBuildThisFileDirectory)..\thirdparty\magic_enum\include;$(MeshLibSolutionDir)thirdparty\mrbind-pybind11\include\;$(VcpkgCurrentInstalledDir)\include\eigen3;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <UseStandardPreprocessor>true</UseStandardPreprocessor>
+      <!-- 
+           warning C4250: 'class1': inherits 'class2' via dominance
+           warning C4324: structure was padded due to alignment specifier
+           warning C5054: operator '|': deprecated between enumerations of different types
+           warning C5104: found 'L#x' in macro replacement list, did you mean 'L""#x'? 
+           warning C5105: macro expansion producing 'defined' has undefined behavior
+      -->
+      <DisableSpecificWarnings>4250;4324;5054;5104;5105;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <PrecompiledHeaderFile>$(MSBuildThisFileDirectory)Precompiled\Precompiled.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(TempOutDir)Precompiled\$(Platform)\$(Configuration)\Precompiled.pch</PrecompiledHeaderOutputFile>      
+      <BuildStlModules>false</BuildStlModules>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(PythonLibPath);imgui.lib;MRMesh.lib;MRViewer.lib;MRVoxels.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(OutDir)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

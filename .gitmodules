@@ -1,0 +1,3 @@
+[submodule "thirdparty/MeshLib"]
+	path = thirdparty/MeshLib
+	url = https://github.com/MeshInspector/MeshLib.git

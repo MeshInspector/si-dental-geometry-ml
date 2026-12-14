@@ -1,0 +1,109 @@
+name: Build Ubuntu
+
+# Builds the Linux service stack and produces a fully self-contained, relocatable DgmlService bundle.
+#
+# Runs inside MeshLib's official prebuilt image `meshlib/meshinspector-ubuntu24` (public on Docker Hub),
+# which already contains the compiled thirdparty libraries (openvdb, OpenCASCADE, gdcm, ...) under
+# /usr/local/lib/meshinspector-thirdparty-lib. We build MeshLib (the submodule) and our own code on top.
+#
+# This repository and its MeshLib submodule are both public, so no checkout token / GitHub App is needed -
+# a plain recursive checkout is enough. (The private desktop repository that consumes this one keeps its
+# own, separate build.)
+#
+# The image is pinned by digest, not `:latest`. `:latest` is re-pushed from MeshInspector CI many times a
+# day, and the MeshLib libraries cached below are only valid for the image they were built in. When
+# bumping the digest, also bump the cache key suffix below so MeshLib is rebuilt in the new image.
+
+on:
+  workflow_dispatch:      # manual run only
+  workflow_call:          # lets release-ubuntu.yml reuse this exact build
+
+env:
+  CC: gcc-13
+  CXX: g++-13
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container:
+      image: meshlib/meshinspector-ubuntu24@sha256:8e78e743315087516fbdaf96914d8e270e56e434e360ce677fa4ec8d71ea0c58
+      # the image's default user is non-root; run as root so actions/checkout can write
+      # the runner's command files under /__w/_temp (owned by the host runner user)
+      options: --user root
+    timeout-minutes: 90
+    steps:
+      - name: Checkout (recursive submodules)
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Trust the workspace (containers run as root)
+        run: git config --global --add safe.directory '*'
+
+      - name: Use prebuilt thirdparty from the image
+        run: |
+          ML="thirdparty/MeshLib"
+          ln -sfn /usr/local/lib/meshinspector-thirdparty-lib/lib     "$ML/lib"
+          ln -sfn /usr/local/lib/meshinspector-thirdparty-lib/include "$ML/include"
+          ln -sfn /usr/local/lib/meshinspector-thirdparty-lib/share   "$ML/share"
+
+      - name: Ensure patchelf (for the relocatable bundle)
+        run: command -v patchelf >/dev/null || (apt-get update && apt-get install -y patchelf)
+
+      - name: MeshLib submodule commit
+        id: ml
+        run: echo "sha=$(git -C thirdparty/MeshLib rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # Cache the built MeshLib libraries, keyed by the MeshLib submodule commit. On hit, the build step
+      # below is skipped. The key is tied to the image digest above: change the `img` part with the digest.
+      - name: Cache MeshLib
+        id: cache-ml
+        uses: actions/cache@v6
+        with:
+          path: thirdparty/MeshLib/build/Release/bin
+          key: ml-ubuntu24-img8e78e743-${{ steps.ml.outputs.sha }}
+
+      - name: Build MeshLib
+        if: steps.cache-ml.outputs.cache-hit != 'true'
+        working-directory: thirdparty/MeshLib
+        run: |
+          ML=$(pwd)
+          cmake -S . -B build/Release -G Ninja \
+            -D CMAKE_BUILD_TYPE=Release \
+            -D THIRDPARTY_ROOT_DIR="$ML" \
+            -D CMAKE_PREFIX_PATH="$ML" \
+            -D clip_DIR="$ML/lib/cmake/clip" \
+            -D fastmcpp_DIR="$ML/lib/cmake/fastmcpp" \
+            -D MESHLIB_BUILD_PYTHON_MODULES=OFF \
+            -D MESHLIB_BUILD_MESHVIEWER=OFF
+          cmake --build build/Release -j"$(nproc)" --target \
+            MRMesh MRViewer MRVoxels MRIOExtras imgui
+
+      - name: Build DGML service stack (Utils / Geometry / Io / Jobs / Tasks / Articulation / DgmlService)
+        run: |
+          cmake -S . -B build_linux -G Ninja -D CMAKE_BUILD_TYPE=Release
+          cmake --build build_linux -j"$(nproc)"
+
+      - name: Bundle a portable, self-contained artifact
+        run: bash scripts/bundle_linux.sh build_linux/bin dist/DgmlService-linux-x64
+
+      - name: Verify the bundle is relocatable (run from a clean location)
+        run: |
+          rm -rf /tmp/portable-check
+          cp -r dist/DgmlService-linux-x64 /tmp/portable-check
+          ( cd /tmp && env -u LD_LIBRARY_PATH /tmp/portable-check/DgmlService ) || test $? -eq 1
+          if ldd /tmp/portable-check/DgmlService | grep -i "not found"; then
+            echo "bundle has unresolved dependencies" && exit 1
+          fi
+          echo "bundle is self-contained"
+
+      - name: Package bundle
+        run: tar -C dist -czf DgmlService-linux-x64.tar.gz DgmlService-linux-x64
+
+      - name: Upload portable artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: DgmlService-linux-x64
+          path: DgmlService-linux-x64.tar.gz
+          retention-days: 7

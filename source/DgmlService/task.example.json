@@ -1,0 +1,16 @@
+{
+  "method": "occlusal",
+  "scan": "1_source scan Mandibular.ctm",
+  "caseName": "ServiceTestCase-0",
+  "jawType": "Lower",
+  "occlusal": [0.0, 0.0, 1.0],
+  "facial": [0.0, 1.0, 0.0],
+  "metadata": { "caseName": "ServiceTestCase-0" },
+  "output_ply": "o.ply",
+  "output_bin": "o.bin",
+  "output_status": "status.json",
+  "occlusalAiUrl": "http://localhost:9002/2015-03-31/functions/function/invocations",
+  "cylindricalAiUrl": "http://localhost:9102/2015-03-31/functions/function/invocations",
+  "hook": "https://my.service/notify?case=ServiceTestCase-0",
+  "hookToken": "my-secret-token"
+}

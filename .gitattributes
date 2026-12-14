@@ -1,0 +1,18 @@
+# The C++ tree is built primarily from Visual Studio, so it stays CRLF in the working copy.
+# Its project files are rewritten by the IDE on every open and would otherwise show up as
+# changes; the sources match, so a diff never mixes the two conventions.
+source/** text eol=crlf
+
+* text=auto eol=lf
+
+# These go into the Linux build. A shell script with CRLF dies on "bad interpreter", and
+# `source/**` above would otherwise catch anything added under it.
+*.sh        text eol=lf
+Dockerfile  text eol=lf
+
+*.png       binary
+*.jpg       binary
+*.ctm       binary
+*.stl       binary
+*.ply       binary
+*.bin       binary
