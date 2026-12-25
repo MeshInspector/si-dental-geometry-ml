@@ -24,7 +24,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     container:
       image: meshlib/meshinspector-ubuntu24@sha256:8e78e743315087516fbdaf96914d8e270e56e434e360ce677fa4ec8d71ea0c58
       # the image's default user is non-root; run as root so actions/checkout can write
